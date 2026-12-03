@@ -20,11 +20,13 @@ body {
   line-height: 1.5;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: Cambria, Georgia, serif;
 }
 
-main > section {
+main>section {
   max-width: 960px;
   margin: 0 auto;
   padding: 8px 16px 32px;
@@ -174,34 +176,34 @@ main > section {
 
 /* L1: Track cards              My choice: _grid_______ */
 .track-grid {
- display: grid;
- grid-template-columns: repeat(1,1fr); 
- gap: 24px;
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 24px;
 }
 
 /* L2: Schedule rows            My choice: ____Flexbox____ */
 .schedule-list li {
- display: flex;
- justify-content: space-between;
- align-items: center; 
- flex-wrap: wrap;
- gap: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
 /* L3: Past winners gallery     My choice: ___grid_____ */
 .winners-grid {
- display: grid;
- grid-template-columns: repeat(2, 1fr);
- gap: 16px; 
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
 }
 
 /* L4: Sponsor row              My choice: ____Flexbox____ */
 .sponsor-row {
- display: flex;
- justify-content: centered;
- align-items: center;
- flex-wrap: wrap;
- gap: 16px;
+  display: flex;
+  justify-content: centered;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
 /* ==========================================================
@@ -209,9 +211,9 @@ main > section {
    ========================================================== */
 
 /* M1: Flexible images */
-img{
- max-width: 100%;
- height: auto; 
+img {
+  max-width: 100%;
+  height: auto;
 }
 
 /* M2: Track cards, mobile-first */
@@ -222,16 +224,24 @@ img{
 }
 
 @media (min-width: 900px) {
-  .track-grid {   
-  grid-template-columns: repeat(4, 1fr); }
-  .winners-grid { grid-template-columns: repeat(4, 1fr); }
+  .track-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .winners-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 /* M3: Gallery, mobile-first */
 @media (min-width: 900px) {
-  .track-grid {   
-  grid-template-columns: repeat(3, 1fr); }
-  .winners-grid { grid-template-columns: repeat(3, 1fr); }
+  .track-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .winners-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 /* ==========================================================
@@ -239,19 +249,72 @@ img{
    ========================================================== */
 
 /* N1: Header bar */
+.header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 
+  padding: 12px 16px;
+}
 
 /* N2: Menu links */
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 
+.main-nav a {
+  display: block;
+  padding: 12px 16px;
+  border: 1px solid #4A5F8C;
+}
 
 /* N3: Current page */
+.main-nav .current {
+  background-color: #CADCFC;
+  color: #1f3864;
 
+}
 
 /* N4: Hide the menu until it's opened (JavaScript goes in js/nav.js) */
+.main-nav {
+  display: none;
+}
 
+.main-nav.open {
+  display: block;
+}
 
 /* N5: Desktop navigation */
+@media (min-width: 900px) {
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+  }
 
+  .nav-toggle {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .main-nav {
+    display: block;
+  }
+
+  .main-nav ul {
+    display: flex;
+    gap: 8px;
+  }
+
+  .main-nav a {
+    border-top: 0;
+    border-radius: 6px;
+    padding: 8px 14px;
+    
+  }
+}
 
 /* ==========================================================
    STRETCH (only after everything above is done and pushed)
@@ -259,3 +322,10 @@ img{
 
 /* S1: Sticky header */
 
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+}
